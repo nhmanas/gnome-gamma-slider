@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.gamma-slider"
+          path="/org/gnome/shell/extensions/gamma-slider/">
+    <key name="gamma" type="d">
+      <range min="0.5" max="2.0"/>
+      <default>1.0</default>
+      <summary>Display gamma</summary>
+      <description>Gamma applied to the screen. 1.0 means unchanged; higher values brighten mid-tones, lower values darken them.</description>
+    </key>
+  </schema>
+</schemalist>

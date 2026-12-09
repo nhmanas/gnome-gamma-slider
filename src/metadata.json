@@ -1,0 +1,10 @@
+{
+  "uuid": "gamma-slider@nhmanas.github.io",
+  "name": "Gamma Slider",
+  "description": "Adds a display gamma slider to Quick Settings, right below the brightness slider. Gamma is applied with a lightweight full-screen shader, so it works on any GPU and does not interfere with Night Light.\n\nThe slider snaps to steps of 0.25 while dragging. Click the slider icon or use \"Reset to Default\" in the menu to return to 1.0.",
+  "shell-version": ["51"],
+  "url": "https://github.com/nhmanas/gnome-gamma-slider",
+  "settings-schema": "org.gnome.shell.extensions.gamma-slider",
+  "session-modes": ["user", "unlock-dialog"],
+  "version": 1
+}
