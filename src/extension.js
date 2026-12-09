@@ -188,15 +188,29 @@ export default class GammaSliderExtension extends Extension {
         Main.panel.statusArea.quickSettings.addExternalIndicator(this._indicator, 2);
         this._placeAttempts = 0;
         this._placeBelowBrightness();
+
+        Main.sessionMode.connectObject('updated', () => this._syncLocked(), this);
+        this._syncLocked();
     }
 
+    // The extension stays enabled in the "unlock-dialog" session mode so the
+    // gamma correction keeps being applied while the screen is locked.
+    // Otherwise the screen would jump back to gamma 1.0 on every lock and
+    // flash again on unlock. Only the shader stays active there; the slider
+    // itself is hidden on the lock screen (see _syncLocked).
     disable() {
+        Main.sessionMode.disconnectObject(this);
         if (this._placeId) {
             GLib.source_remove(this._placeId);
             this._placeId = 0;
         }
         this._indicator?.destroy();
         this._indicator = null;
+    }
+
+    _syncLocked() {
+        if (this._indicator)
+            this._indicator.slider.visible = !Main.sessionMode.isLocked;
     }
 
     // External items are appended near the bottom of Quick Settings. Move
